@@ -1,0 +1,13 @@
+[package]
+name = "arkps-recovery"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "arkps-recovery"
+path = "src/main.rs"
+
+[dependencies]
+arkps-core.workspace = true
+zeroize.workspace = true

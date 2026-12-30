@@ -1,0 +1,15 @@
+[package]
+name = "arkps-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "arkps"
+path = "src/main.rs"
+
+[dependencies]
+arkps-core.workspace = true
+arkps-format.workspace = true
+zeroize.workspace = true
+rpassword.workspace = true

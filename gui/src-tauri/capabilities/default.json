@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Minimal capability set: window/event/IPC only. No filesystem, shell, HTTP or dialog plugin permissions are granted; all file access happens inside Rust commands.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

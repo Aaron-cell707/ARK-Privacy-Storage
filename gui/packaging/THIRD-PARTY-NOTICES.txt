@@ -1,0 +1,42 @@
+ARK-PS Alpha — Third-Party Notices
+==================================
+
+This build is linked against open-source components. The authoritative version
+and checksum of each Rust crate is in Cargo.lock (core workspace) and
+gui/src-tauri/Cargo.lock (desktop crate). JavaScript versions are pinned in
+gui/package-lock.json.
+
+Rust / native
+-------------
+- Tauri 2.13.0 and tauri-build 2.8.0 — Apache-2.0 OR MIT
+- chacha20poly1305 0.11 — Apache-2.0 OR MIT
+- argon2 0.6 — Apache-2.0 OR MIT
+- hkdf 0.12, sha2 0.10 — Apache-2.0 OR MIT
+- zstd 0.14 (and zstd-sys) — MIT OR Apache-2.0; zstd itself BSD-3-Clause
+- zeroize 1 — Apache-2.0 OR MIT
+- getrandom 0.2, libc 0.2 — Apache-2.0 OR MIT
+- serde 1, serde_json 1 — Apache-2.0 OR MIT
+- rfd 0.15 — MIT
+- winreg 0.55 — MIT
+- windows-sys 0.61 — Apache-2.0 OR MIT
+- clap (CLI) — Apache-2.0 OR MIT
+- rpassword (CLI) — Apache-2.0 OR MIT
+
+JavaScript
+----------
+- React 19.3.1, React DOM 19.3.1 — MIT
+- @tauri-apps/api 2.13.0 — Apache-2.0 OR MIT
+- Vite 8.4.2 — MIT
+- TypeScript 5.9.3 — Apache-2.0
+
+Runtime / packaging
+-------------------
+- Microsoft Edge WebView2 Runtime — Microsoft software license terms; not
+  redistributed in the portable ZIP. The installer embeds only the Evergreen
+  bootstrapper.
+- NSIS 3.13 (installer compiler) — zlib/libpng license. NSIS is a build tool and
+  is not shipped as a runtime component.
+
+No GPL/AGPL component is intentionally linked into the application binaries.
+If a transitive dependency's license differs, the license text in that crate's
+package metadata governs. This notice is an inventory, not a legal opinion.

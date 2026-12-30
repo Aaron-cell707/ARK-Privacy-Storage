@@ -1,0 +1,71 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ARK-PS Personal Candidate",
+  "version": "0.4.0-rc.3.1",
+  "identifier": "com.arkps.desktop.rc",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "ARK-PS 0.4.0-rc.3.1 个人候选版 — 加密归档管理器",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 960,
+        "minHeight": 600,
+        "center": true,
+        "resizable": true,
+        "dragDropEnabled": true,
+        "zoomHotkeysEnabled": false,
+        "additionalBrowserArgs": "--disable-gpu --in-process-gpu --enable-low-end-device-mode --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --disable-background-networking --disable-component-update --no-first-run"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+      "capabilities": ["default"],
+      "dangerousDisableAssetCspModification": false,
+      "freezePrototype": true
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "publisher": "ARK-PS Project (personal-use candidate, unsigned)",
+    "copyright": "Personal-use candidate — unsigned, not third-party audited, not production certified",
+    "category": "Utility",
+    "fileAssociations": [
+      {
+        "ext": ["arkps"],
+        "name": "ARK-PS Archive",
+        "description": "ARK-PS encrypted archive",
+        "role": "Editor",
+        "mimeType": "application/x-arkps"
+      }
+    ],
+    "shortDescription": "ARK-PS personal-use candidate encrypted archive manager",
+    "longDescription": "ARK-PS 0.4.0-rc.3.1 is a local-only encrypted archive manager built on the internally reviewed ARK-PS core. Personal-use candidate, unsigned; not a production release and not third-party audited.",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "displayLanguageSelector": false,
+        "languages": ["SimpChinese", "English"],
+        "installerIcon": "icons/icon.ico"
+      },
+      "webviewInstallMode": {
+        "type": "embedBootstrapper",
+        "silent": true
+      }
+    }
+  }
+}

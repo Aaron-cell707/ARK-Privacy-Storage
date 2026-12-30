@@ -1,0 +1,12 @@
+[package]
+name = "arkps-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+arkps-crypto.workspace = true
+arkps-format.workspace = true
+arkps-compression.workspace = true
+arkps-storage.workspace = true
+zeroize.workspace = true

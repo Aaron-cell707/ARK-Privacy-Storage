@@ -1,0 +1,40 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/arkps-crypto",
+    "crates/arkps-format",
+    "crates/arkps-compression",
+    "crates/arkps-storage",
+    "crates/arkps-core",
+    "crates/arkps-cli",
+    "crates/arkps-recovery",
+    "crates/arkps-bench",
+]
+
+[workspace.package]
+version = "0.4.0-rc.3.1"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["ARK-Privacy-Storage"]
+
+[workspace.dependencies]
+chacha20poly1305 = "0.11"
+argon2 = "0.6"
+zstd = "0.14"
+getrandom = "0.2"
+zeroize = "1"
+libc = "0.2"
+hkdf = "0.12"
+sha2 = "0.10"
+rpassword = "7"
+arkps-crypto = { path = "crates/arkps-crypto" }
+arkps-format = { path = "crates/arkps-format" }
+arkps-compression = { path = "crates/arkps-compression" }
+arkps-storage = { path = "crates/arkps-storage" }
+arkps-core = { path = "crates/arkps-core" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "unwind"

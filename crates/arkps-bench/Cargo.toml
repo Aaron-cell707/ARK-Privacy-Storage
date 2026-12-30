@@ -1,0 +1,13 @@
+[package]
+name = "arkps-bench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "arkps-bench"
+path = "src/main.rs"
+
+[dependencies]
+arkps-core.workspace = true
+arkps-storage.workspace = true

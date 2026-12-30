@@ -1,0 +1,57 @@
+[package]
+name = "arkps-desktop"
+version = "0.4.0-rc.3.1"
+description = "ARK-PS Alpha desktop archive manager"
+edition = "2021"
+rust-version = "1.92"
+
+[workspace]
+# The GUI crate is deliberately outside the core workspace so a Tauri build
+# cannot change core feature unification or the audited lock file.
+
+# Build-host workaround: upstream vswhom-sys compiles a C++ VS discovery helper
+# with MSVC; cl.exe cannot create its object file on this host. The vendored
+# shim keeps the same ABI and is only a last-resort fallback in embed-resource.
+[patch.crates-io]
+vswhom-sys = { path = "../vendor/vswhom-sys" }
+
+[build-dependencies]
+tauri-build = { version = "2.8.0", features = [] }
+
+[dependencies]
+arkps-core = { path = "../../crates/arkps-core" }
+tauri = { version = "2.13.0", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rfd = "0.15"
+zeroize = "1"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.55"
+webview2-com = "0.39.1"
+windows-core = "0.62"
+windows = { version = "0.62", features = [
+  "Win32_Foundation",
+  "Win32_System_Com",
+  "Win32_System_Ole",
+  "Win32_System_SystemServices",
+  "Win32_UI_Shell",
+  "Win32_UI_Shell_Common",
+  "Win32_UI_WindowsAndMessaging",
+] }
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Com",
+  "Win32_System_Ole",
+  "Win32_UI_Shell",
+  "Win32_UI_Shell_Common",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"
+

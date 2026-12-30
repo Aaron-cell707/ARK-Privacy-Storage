@@ -1,0 +1,53 @@
+# Rust
+/target/
+**/target/
+*.rlib
+*.dll
+*.exe
+*.pdb
+*.d
+
+# Cargo / fuzz
+/fuzz/target/
+/fuzz/corpus/
+/fuzz/artifacts/
+/coverage/
+
+# Node / frontend build output
+node_modules/
+gui/dist/
+.pnpm-store/
+.npm/
+*.tsbuildinfo
+.vite/
+
+# Tauri build output
+gui/src-tauri/target/
+gui/src-tauri/gen/
+
+# Local runtime state / archives produced by the tool
+.arkps/
+*.arkps
+*.rotate-tmp
+*.part
+*.log
+logs/
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+ 
